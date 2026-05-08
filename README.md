@@ -73,6 +73,19 @@ python data/scripts/merge_data.py \
 
 
 
+## Code Release
+
+This repository also includes the code used for data generation, detector inference, baseline training, and evaluation:
+
+- `generation/`: prompt construction and vLLM-based AI text generation.
+- `detection/`: detector runner plus detector wrappers for GPT-2 detector, GLTR, ChatGPT-RoBERTa, DetectGPT, Fast-DetectGPT/Fast-DetectLLM, LLMDet, RADAR, Binoculars, and API-based detectors.
+- `baselines/simple_baseline/`: TF-IDF and linguistic-feature classical ML baselines.
+- `analysis/`: aggregation, statistics, and hypothesis-testing scripts.
+- `evaluation/`: evaluation CLI.
+- `preprocessing/`: ICNALE/person-feature preprocessing helper.
+
+Large checkpoints, cached outputs, and private local paths from the experiment server are intentionally omitted. See `docs/code_release.md` for the release layout and dependency notes.
+
 ## License
 
 This dataset is licensed under **CC BY-NC 4.0** (AI text & metadata) and **MIT** (Code).
