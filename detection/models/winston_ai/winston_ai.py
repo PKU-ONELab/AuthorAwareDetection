@@ -11,12 +11,13 @@ class WinstonAI:
         self.api_key = os.environ.get("WINSTON_API_KEY", "")
 
         if self.api_key == "":
-            print("Warning: WinstonAI API key is not set. Add API key to api_keys.py and run the script.")
+            print("Warning: WinstonAI API key is not set. Set the WINSTON_API_KEY environment variable before running.")
             exit(-1)
 
-        with open(f"{os.path.dirname(__file__)}/config.json", "r") as file:
-            config = json.load(file)
-            self.headers = config["headers"]
+        self.headers = {
+            "Content-Type": "application/json",
+            "Authorization": f"Bearer {self.api_key}",
+        }
 
     def inference(self, texts: list) -> list:
         """

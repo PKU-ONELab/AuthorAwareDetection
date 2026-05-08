@@ -22,10 +22,23 @@
 ## Overview
 **AuthorAwareDetection** is the official repository for the ACL 2025 paper *"[Who Writes What: Unveiling the Impact of Author Roles on AI-generated Text Detection](https://aclanthology.org/2025.acl-long.1292.pdf)"*.
 
-The current AI text detection field largely overlooks the influence of author characteristics. **AuthorAwareDetectionBench** is a benchmark designed to investigate how sociolinguistic attributes, including Gender, CEFR Proficiency, Academic Field, and Language Environment, impact the performance of AI text detectors. 
+The current AI text detection field largely overlooks the influence of author characteristics. **AuthorAwareDetectionBench** is a benchmark designed to investigate how sociolinguistic attributes, including Gender, CEFR Proficiency, Academic Field, and Language Environment, impact the performance of AI text detectors.
 
 We employ 12 diverse LLMs to generate parallel texts that mirror the demographic profiles of human authors from the ICNALE corpus, creating a controlled environment for bias analysis.
 
+
+## Quick Start
+
+```bash
+git clone https://github.com/leejamesss/AuthorAwareDetection.git
+cd AuthorAwareDetection
+python -m venv .venv
+source .venv/bin/activate
+pip install -r requirements.txt
+make smoke-test
+```
+
+For a concise user path, see `docs/GETTING_STARTED.md`. For data provenance and reconstruction notes, see `docs/DATA.md`.
 
 ## Data Access
 
@@ -46,7 +59,7 @@ Due to the **ICNALE Terms of Use**, we cannot distribute the original human text
 
 #### Step 1: Prepare the Data
 
-1. **Download Human Data:** Obtain the **[ICNALE Written English Corpus](http://language.sakura.ne.jp/icnale/download.html)** (specifically the Written Essays (WE) v2.6 module's `WE_0_Unclassified_Unmerged` folder) from the official website. 
+1. **Download Human Data:** Obtain the **[ICNALE Written English Corpus](http://language.sakura.ne.jp/icnale/download.html)** (specifically the Written Essays (WE) v2.6 module's `WE_0_Unclassified_Unmerged` folder) from the official website.
 
 2. **Download AI Data:** Download the `ai_generated_dataset.jsonl` from our [huggingface repo](https://huggingface.co/datasets/leejamesssss/AuthorAwareDetectionBench/tree/main).
 
@@ -77,18 +90,19 @@ python data/scripts/merge_data.py \
 
 This repository also includes the code used for data generation, detector inference, baseline training, and evaluation:
 
-- `generation/`: prompt construction and vLLM-based AI text generation.
+- `generation/`: prompt construction, author-role prompt templates, and vLLM-based AI text generation.
 - `detection/`: detector runner plus detector wrappers for GPT-2 detector, GLTR, ChatGPT-RoBERTa, DetectGPT, Fast-DetectGPT/Fast-DetectLLM, LLMDet, RADAR, Binoculars, and API-based detectors.
-- `baselines/simple_baseline/`: TF-IDF and linguistic-feature classical ML baselines.
+- `baselines/classical_ml/`: TF-IDF and linguistic-feature classical ML baselines.
 - `analysis/`: aggregation, statistics, and hypothesis-testing scripts.
 - `evaluation/`: evaluation CLI.
 - `preprocessing/`: ICNALE/person-feature preprocessing helper.
+- `examples/`: tiny schema-only inputs for checking CLI formats.
 
-Large checkpoints, cached outputs, and private local paths from the experiment server are intentionally omitted. See `docs/code_release.md` for the release layout and dependency notes.
+Large checkpoints, cached outputs, and private local paths from the experiment server are intentionally omitted. See `docs/code_release.md` for the release layout, `requirements.txt` for core dependencies, and `requirements-optional.txt` for heavyweight detector/generation extras.
 
 ## License
 
-This dataset is licensed under **CC BY-NC 4.0** (AI text & metadata) and **MIT** (Code).
+This dataset is licensed under **CC BY-NC 4.0** (AI text & metadata). Code in this repository is licensed under **Apache-2.0**, consistent with the `LICENSE` file.
 
 > **Note:** Consistent with the [ICNALE Terms of Use](http://language.sakura.ne.jp/icnale/), this repository does not distribute original human-authored texts. Researchers must obtain the ICNALE corpus separately to reproduce the full benchmark.
 
@@ -96,17 +110,26 @@ This dataset is licensed under **CC BY-NC 4.0** (AI text & metadata) and **MIT**
 
 ## Citation
 
-If you use this dataset in your research, please cite our paper:
+If you use this dataset or code in your research, please cite our paper. Citation files are also provided as `CITATION.cff` and `CITATION.bib`:
 
 ```bibtex
-@misc{li2025writeswhatunveilingimpact,
-      title={Who Writes What: Unveiling the Impact of Author Roles on AI-generated Text Detection},
-      author={Jiatao Li and Xiaojun Wan},
-      year={2025},
-      eprint={2502.12611},
-      archivePrefix={arXiv},
-      primaryClass={cs.CL},
-      url={https://arxiv.org/abs/2502.12611},
+@inproceedings{li-wan-2025-writes,
+    title = "Who Writes What: Unveiling the Impact of Author Roles on {AI}-generated Text Detection",
+    author = "Li, Jiatao  and
+      Wan, Xiaojun",
+    editor = "Che, Wanxiang  and
+      Nabende, Joyce  and
+      Shutova, Ekaterina  and
+      Pilehvar, Mohammad Taher",
+    booktitle = "Proceedings of the 63rd Annual Meeting of the Association for Computational Linguistics (Volume 1: Long Papers)",
+    month = jul,
+    year = "2025",
+    address = "Vienna, Austria",
+    publisher = "Association for Computational Linguistics",
+    url = "https://aclanthology.org/2025.acl-long.1292/",
+    doi = "10.18653/v1/2025.acl-long.1292",
+    pages = "26620--26658",
+    ISBN = "979-8-89176-251-0"
 }
 ```
 
@@ -122,8 +145,3 @@ Please also credit the original ICNALE corpus:
   pages = {91-118}
 }
 ```
-
-
-
-
-

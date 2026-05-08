@@ -1,1 +1,0 @@
-python ml.py train --data_name HC3

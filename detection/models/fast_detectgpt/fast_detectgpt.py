@@ -10,7 +10,7 @@ class FastDetectGPT:
         parent_dir = os.path.dirname(__file__)
         ref_path = os.path.join(parent_dir, "fastdetectgpt/local_infer_ref")
         self.fast_detect_gpt_instance = FastDetectGPTModel(
-            scoring_model_name="EleutherAI/gpt-neo-2.7B", 
+            scoring_model_name="EleutherAI/gpt-neo-2.7B",
             reference_model_name="EleutherAI/gpt-j-6b",
             cache_dir="./",
             dataset="xsum",

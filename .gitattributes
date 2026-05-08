@@ -1,0 +1,15 @@
+# Keep text files consistent across macOS/Linux/Windows checkouts.
+* text=auto eol=lf
+
+# Binary assets
+*.jpg binary
+*.jpeg binary
+*.png binary
+*.gif binary
+*.pdf binary
+*.pt binary
+*.pth binary
+*.bin binary
+*.safetensors binary
+*.pkl binary
+*.joblib binary

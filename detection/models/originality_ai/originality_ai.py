@@ -7,9 +7,9 @@ from tqdm import tqdm
 
 class OriginalityAI:
     def __init__(self):
-        self.api_key = os.environ["ORIGINALITY_API_KEY"]
+        self.api_key = os.environ.get("ORIGINALITY_API_KEY", "")
         if self.api_key == "":
-            print("Warning: OriginalityAI API key is not set. Add API key to api_keys.py and run the script.")
+            print("Warning: OriginalityAI API key is not set. Set the ORIGINALITY_API_KEY environment variable before running.")
             exit(-1)
 
     def inference(self, texts: list) -> list:

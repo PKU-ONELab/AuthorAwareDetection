@@ -7,9 +7,9 @@ from tqdm import tqdm
 
 class GPTZero:
     def __init__(self):
-        self.api_key = os.environ["GPTZERO_API_KEY"]
+        self.api_key = os.environ.get("GPTZERO_API_KEY", "")
         if self.api_key == "":
-            print("Warning: GPTZero API key is not set. Add API key to api_keys.py and run the script.")
+            print("Warning: GPTZero API key is not set. Set the GPTZERO_API_KEY environment variable before running.")
             exit(-1)
 
     def inference(self, texts: list) -> list:

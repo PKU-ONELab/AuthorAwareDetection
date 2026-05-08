@@ -7,9 +7,9 @@ from tqdm import tqdm
 
 class ZeroGPT:
     def __init__(self):
-        self.api_key = os.environ["ZEROGPT_API_KEY"]
+        self.api_key = os.environ.get("ZEROGPT_API_KEY", "")
         if self.api_key == "":
-            print("Warning: ZeroGPT API key is not set. Add API key to api_keys.py and run the script.")
+            print("Warning: ZeroGPT API key is not set. Set the ZEROGPT_API_KEY environment variable before running.")
             exit(-1)
 
         self.url = "https://api.zerogpt.com/api/detect/detectText"

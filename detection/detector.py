@@ -1,9 +1,3 @@
-import sys
-
-
-
-
-
 from models.binoculars.binoculars import Binoculars
 from models.chatgpt_roberta_detector.chatgpt_detector import ChatGPTDetector
 from models.detectgpt.detectgpt import DetectGPT
@@ -24,7 +18,7 @@ class Detector:
     def inference(self, texts: list) -> list:
         """Takes in a list of texts and outputs a list of scores from 0 to 1 with
         0 indicating likely human-written, and 1 indicating likely machine-generated."""
-        pass
+        raise NotImplementedError
 
 
 def get_detector(detector_name: str) -> Detector:
@@ -61,10 +55,14 @@ def get_detector(detector_name: str) -> Detector:
 
 
 
-def run_detection(f, df):
-    # copy the df
+def run_detection(inference_fn, df):
+    """Run a detector over paired human/AI text columns."""
+    required_columns = {"human_text", "ai_text"}
+    missing_columns = required_columns - set(df.columns)
+    if missing_columns:
+        raise ValueError(f"Input data is missing required columns: {sorted(missing_columns)}")
+
     scores_df = df.copy()
-    # Run the detector function on the dataset and put output in score column
-    scores_df["human_prediction"] = f(df["human_text"].tolist())
-    scores_df["ai_prediction"] = f(df["ai_text"].tolist())    
+    scores_df["human_prediction"] = inference_fn(df["human_text"].tolist())
+    scores_df["ai_prediction"] = inference_fn(df["ai_text"].tolist())
     return scores_df

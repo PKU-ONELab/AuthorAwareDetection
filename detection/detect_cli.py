@@ -2,7 +2,7 @@ import argparse
 
 import pandas as pd
 
-from detector import get_detector,run_detection
+from detector import get_detector, run_detection
 
 if __name__ == "__main__":
     parser = argparse.ArgumentParser()
@@ -21,11 +21,10 @@ if __name__ == "__main__":
     print(f"Loading detector with name {args.model}...")
     detector = get_detector(args.model)
 
-    print(f"Running detection...")
+    print("Running detection...")
     results_csv = run_detection(detector.inference, df)
 
     print(f"Done! Writing predictions to output path: {args.output_path}")
-     
+
     # Save the results to a file
     results_csv.to_csv(args.output_path, index=False)
-

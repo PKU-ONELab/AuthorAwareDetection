@@ -1,0 +1,32 @@
+cff-version: 1.2.0
+title: "Who Writes What: Unveiling the Impact of Author Roles on AI-generated Text Detection"
+message: "If you use this repository or dataset, please cite the ACL 2025 paper."
+type: software
+authors:
+  - family-names: Li
+    given-names: Jiatao
+  - family-names: Wan
+    given-names: Xiaojun
+repository-code: "https://github.com/leejamesss/AuthorAwareDetection"
+url: "https://aclanthology.org/2025.acl-long.1292/"
+doi: "10.18653/v1/2025.acl-long.1292"
+date-released: "2025-07-01"
+license: Apache-2.0
+preferred-citation:
+  type: conference-paper
+  title: "Who Writes What: Unveiling the Impact of Author Roles on AI-generated Text Detection"
+  authors:
+    - family-names: Li
+      given-names: Jiatao
+    - family-names: Wan
+      given-names: Xiaojun
+  conference:
+    name: "Proceedings of the 63rd Annual Meeting of the Association for Computational Linguistics (Volume 1: Long Papers)"
+  year: 2025
+  month: 7
+  publisher:
+    name: "Association for Computational Linguistics"
+  doi: "10.18653/v1/2025.acl-long.1292"
+  url: "https://aclanthology.org/2025.acl-long.1292/"
+  start: 26620
+  end: 26658

@@ -203,7 +203,7 @@ class BERTLM(AbstractLanguageChecker):
         y = torch.tensor([y_toks]).to(self.device)
         segments_tensor = torch.tensor([segments_ids]).to(self.device)
 
-        # TODO batching...
+        # Build masked-token batches.
         # Create batches of (x,y)
         input_batches = []
         target_batches = []
@@ -256,7 +256,7 @@ class BERTLM(AbstractLanguageChecker):
                 yhat = torch.softmax(logits, dim=-1)
 
                 sorted_preds = np.argsort(-yhat.data.cpu().numpy())
-                # TODO: compare with batch of tgt
+                # Compare predictions with the target batch.
 
                 # [(pos, prob), ...]
                 real_topk_pos = list(

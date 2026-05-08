@@ -3,7 +3,12 @@ Original prompt for the learner
 """
 import json
 import os
-import logging 
+import logging
+from pathlib import Path
+
+REPO_ROOT = Path(__file__).resolve().parents[1]
+DEFAULT_ROLE_DIR = REPO_ROOT / "data" / "author_roles"
+DEFAULT_PROMPT_FILE = Path(__file__).resolve().parent / "prompts" / "author_role_prompts.jsonl"
 
 task_prompt_PTJ = """Do you agree or disagree with the following statements? Use reasons and specific details to support your opinion.
 (Topic) It is important for college students to have a part-time job.
@@ -34,7 +39,7 @@ class CodeConverter:
     def __init__(self, base_path):
         """
         Initialize the CodeConverter with a base directory containing the JSON files.
-        
+
         Args:
             base_path (str): The directory where the JSON files are stored.
         """
@@ -51,10 +56,10 @@ class CodeConverter:
     def load_json(file_path):
         """
         Load a JSON file and return its content.
-        
+
         Args:
             file_path (str): The full path to the JSON file.
-            
+
         Returns:
             dict or list: The parsed JSON content.
         """
@@ -95,11 +100,11 @@ class CodeConverter:
         """
         Given a feature dictionary (mapping from feature value to a list of sample codes),
         and a sample code, return the corresponding feature value.
-        
+
         Args:
             feature_dict (dict): A dictionary mapping feature values to lists of sample codes.
             sample_code (str): The code for which we want to find the feature value.
-        
+
         Returns:
             str: The feature value corresponding to the given sample_code.
                  Returns None if the sample_code is not found in the dictionary.
@@ -113,7 +118,7 @@ class CodeConverter:
     def main(self):
         """
         Construct a list of feature combinations for each person sample found in person_data.
-        
+
         Returns:
             list: A list of feature arrays [CEFR_value, Sex_value, Country_value, Genre_value].
         """
@@ -137,11 +142,11 @@ class CodeConverter:
         return batch_features
 
     def main_filter_codes(self):
-        
+
         if self.person_data is None:
             logging.error("person_data is not initialized. Cannot proceed.")
-            return [] 
-        
+            return []
+
         filtered_codes = []
         for person_sample in self.person_data:
             tmp_cefr = self.get_feature_from_dict(self.cefr_code, person_sample)
@@ -224,20 +229,20 @@ class PromptGenerator:
 
 
 def get_sys_prompt_batch():
-    loader = PromptLoader('prompt.jsonl')
+    loader = PromptLoader(os.environ.get('AUTHOR_ROLE_PROMPTS', str(DEFAULT_PROMPT_FILE)))
     generator = PromptGenerator(loader)
     logging.basicConfig(level=logging.INFO)
-    converter = CodeConverter('./src/data/roles')
+    converter = CodeConverter(os.environ.get('AUTHOR_ROLE_DIR', str(DEFAULT_ROLE_DIR)))
     batch_features = converter.main()
     sys_prompt_batch=[]
     for sample_feature in batch_features:
         sys_prompt_text=generator.get_prompt(sample_feature[0],sample_feature[1],sample_feature[2],sample_feature[3])
         sys_prompt_batch.append(sys_prompt_text)
     return sys_prompt_batch
-    
+
 
 def get_filtered_human_code_batch():
-    converter = CodeConverter('./src/data/roles') 
+    converter = CodeConverter(os.environ.get('AUTHOR_ROLE_DIR', str(DEFAULT_ROLE_DIR)))
     batch_human_code = converter.main_filter_codes()
     return batch_human_code
 

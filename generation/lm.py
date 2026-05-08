@@ -10,12 +10,12 @@ class VLLMModel:
                  temperature:float = 0,
                  max_tokens:int = 8192
                  ):
-        
+
         model_path_mapping = {
-            'Qwen2.5-0.5B-Instruct':'Qwen/Qwen2.5-0.5B-Instruct',  
-            'Qwen2.5-1.5B-Instruct':'Qwen/Qwen2.5-1.5B-Instruct',  
-            'Qwen2.5-3B-Instruct':'Qwen/Qwen2.5-3B-Instruct',  
-            'Qwen2.5-7B-Instruct':'Qwen/Qwen2.5-7B-Instruct', 
+            'Qwen2.5-0.5B-Instruct':'Qwen/Qwen2.5-0.5B-Instruct',
+            'Qwen2.5-1.5B-Instruct':'Qwen/Qwen2.5-1.5B-Instruct',
+            'Qwen2.5-3B-Instruct':'Qwen/Qwen2.5-3B-Instruct',
+            'Qwen2.5-7B-Instruct':'Qwen/Qwen2.5-7B-Instruct',
             'Qwen2.5-14B-Instruct':'Qwen/Qwen2.5-14B-Instruct',
             'Qwen2.5-32B-Instruct':'Qwen/Qwen2.5-32B-Instruct',
             'Qwen2.5-72B-Instruct':'Qwen/Qwen2.5-72B-Instruct',
@@ -30,9 +30,9 @@ class VLLMModel:
             'gpt2-xl':'openai-community/gpt2-xl',
             'llama2-13b-chat':'meta-llama/Llama-2-13b-chat-hf',
             'llama2-7b-chat':'meta-llama/Llama-2-7b-chat-hf',
-            'mistral-7b-instruct':'mistralai/Mistral-7B-Instruct-v0.1',    
+            'mistral-7b-instruct':'mistralai/Mistral-7B-Instruct-v0.1',
         }
-        
+
         self.model_name = model_name
         self.model_path = os.environ.get(f"MODEL_PATH_{model_name}", model_path_mapping[model_name])
 
@@ -44,13 +44,13 @@ class VLLMModel:
         else:
             self.max_model_len = 1024
 
-        
-        # model sampling params 
+
+        # model sampling params
         self.temperature = temperature
         self.max_tokens = max_tokens
 
         if model_name in ['llama3.1-8b-instruct','Qwen2.5-3B-Instruct','Qwen2.5-7B-Instruct']:
-            self.tensor_parallel_size = 1 
+            self.tensor_parallel_size = 1
         elif model_name == 'Qwen2.5-14B-Instruct' or model_name == 'llama2-13b-chat':
             self.tensor_parallel_size = 1
         elif model_name == 'Qwen2.5-32B-Instruct':
@@ -66,13 +66,13 @@ class VLLMModel:
                 gpu_memory_utilization=self.gpu_memory_utilization,
                 max_model_len= self.max_model_len
                  )
-        
+
         self.tokenizer = AutoTokenizer.from_pretrained(self.model_path)
 
         self.llm.set_tokenizer(self.tokenizer)
-        
 
-        
+
+
     def get_input(self,
                   chat_list_batch:list):
         """
@@ -80,46 +80,27 @@ class VLLMModel:
         Args:
             chat_list_batch: list of list, each chat list item is a item to be formatted
         Return:
-            formatted_chat_list_batch: list of strings 
+            formatted_chat_list_batch: list of strings
         """
         chat_list_batch_apply=self.tokenizer.apply_chat_template(chat_list_batch,tokenize=False,add_generation_prompt=True)
         return chat_list_batch_apply
 
-    
 
-    
+
+
 
     def generate(self,
                  chat_list_batch:list,
-                 temperature=None, 
+                 temperature=None,
                  n=1
                  ):
-        
+
         input_token_strings_list = self.get_input(chat_list_batch)
-        
+
         if temperature == None:
             temperature = self.temperature
-        
+
         sampling_params = SamplingParams(temperature=temperature,max_tokens=self.max_tokens,n=n)
         outputs = self.llm.generate(input_token_strings_list,sampling_params=sampling_params)
 
         return outputs
-
-
-
-
-
-
-    
-
-
-
-
-
-
-
-
-
-
-
-

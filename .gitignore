@@ -1,0 +1,49 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+
+# Environments
+.venv/
+venv/
+.env
+.env.*
+
+# OS/editor
+.DS_Store
+.vscode/
+.idea/
+
+# Generated experiment artifacts
+outputs/
+results/
+logs/
+*.log
+*.pkl
+*.joblib
+*.pt
+*.pth
+*.bin
+*.safetensors
+*.ckpt
+
+# Local/cache directories
+cache/
+.cache/
+wandb/
+
+# Reconstructed private corpora and large generated data
+data/raw_data/
+data/processed_data/
+data/processed/
+data/human_data/
+data/ai_data/
+data/authoraware_benchmark.jsonl
+data/authorawarebench.jsonl
+data/human/
+data/generator/
+data/predict/
+data/detector/

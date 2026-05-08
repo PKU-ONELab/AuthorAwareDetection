@@ -1,19 +1,25 @@
+# Core release dependencies for data processing, analysis, and lightweight detector wrappers.
 pandas
 numpy
 scipy
 scikit-learn
 tqdm
-transformers
-torch
-vllm
-nltk
-textstat
-optuna
-xgboost
 joblib
 matplotlib
 seaborn
-wget
+nltk
+textstat
+toml
 requests
-datasets
+wget
+
+# Classical baselines
+optuna
+xgboost
 lightgbm
+
+# Common model-wrapper dependencies. Install a platform-specific torch build when needed.
+torch
+transformers
+datasets
+openai

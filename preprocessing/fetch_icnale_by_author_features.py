@@ -3,7 +3,7 @@ Get the data aggregated by features
 """
 
 import json
-import os 
+import os
 import shutil
 
 
@@ -11,7 +11,7 @@ def code_parser(code_name):
     """
     Example Input:
         WE_CHN_044
-    
+
     Example Output:
         CHN, 044
     """
@@ -36,19 +36,19 @@ def file_name_filter(file_name,country,person_num):
 def content_fetcher(country,person_num):
     """
     Given the code, find the target file name.
-    """    
-    
+    """
+
     def get_file_name(file_path):
         return file_path.split('/')[-1]
-    
-    file_names = get_dir_all_filename(raw_data_path)    
-    
+
+    file_names = get_dir_all_filename(raw_data_path)
+
     tmp_file_names=[]
-    
+
     for file_name in file_names:
-        if file_name_filter(file_name,country,person_num):        
+        if file_name_filter(file_name,country,person_num):
             tmp_file_names.append(get_file_name(file_name))
-    
+
     return tmp_file_names
 
 
@@ -61,31 +61,31 @@ def dict_to_files(dic,base_path):
     for key,values in dic.items():
         target_base_path= f"{base_path}/{key}"
         os.makedirs(target_base_path,exist_ok=True)
-        # copy the file from raw dir to the target path 
-        
+        # copy the file from raw dir to the target path
+
         for value in values:
             country_num,person_num = code_parser(value)
             tmp_file_names = content_fetcher(country_num,person_num)
-            
 
-            for tmp_file_name in tmp_file_names:    
-                source_file_path = raw_data_path + '/' + tmp_file_name  
-                target_path = target_base_path + '/' + tmp_file_name                
+
+            for tmp_file_name in tmp_file_names:
+                source_file_path = raw_data_path + '/' + tmp_file_name
+                target_path = target_base_path + '/' + tmp_file_name
                 # copy the source_file_path file to target_path
                 shutil.copyfile(source_file_path, target_path)
-    
 
-        
+
+
 def main():
     with open('cefr_code.json','r') as f:
         cerf_code = json.load(f)
 
     with open('genre_code.json','r') as f:
-        genre_code = json.load(f)   
+        genre_code = json.load(f)
 
     with open('sex_code.json','r') as f:
         sex_code = json.load(f)
-        
+
     dict_to_files(cerf_code,cerf_path)
     dict_to_files(genre_code,genre_path)
     dict_to_files(sex_code,sex_path)
@@ -99,8 +99,3 @@ if __name__ == '__main__':
     genre_path = "data/processed_data/genre"
     sex_path = "data/processed_data/sex"
     main()
-
-
-
-
-

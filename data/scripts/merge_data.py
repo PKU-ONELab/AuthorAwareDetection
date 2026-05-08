@@ -5,7 +5,7 @@ This script processes raw text files from the ICNALE corpus, augments them with 
 loads AI-generated data, and merges everything into a single JSONL format dataset.
 
 Usage:
-    python data/scripts/merge_data.py --human_input_dir "data/human_data/ICNALE_WE_2.6/WE_0_Unclassified_Unmerged" --metadata_file "data/metadata/human_metadata.csv" --ai_file "data/ai_data/ai_generated_dataset.jsonl" --output "data/authorawarebench.jsonl"
+    python data/scripts/merge_data.py --human_input_dir "data/raw_data/ICNALE_WE_2.6/WE_0_Unclassified_Unmerged" --metadata_file "data/metadata/human_metadata.csv" --ai_file "data/generator/ai_generated_dataset.jsonl" --output "data/authoraware_benchmark.jsonl"
 """
 
 import json
@@ -41,7 +41,7 @@ def parse_filename(filename: str) -> tuple:
 
     # Construct Human Code: WE_CHN_001
     human_code = f"{corpus_tag}_{country_code}_{seq_id}"
-    
+
     # Extract Prompt Type: PTJ or SMK
     prompt_type = topic_raw[:3]
 
@@ -147,7 +147,7 @@ def main():
     parser.add_argument(
         "--human_input_dir",
         type=str,
-        default="data/human_data/ICNALE_WE_2.6/WE_0_Unclassified_Unmerged",
+        default="data/raw_data/ICNALE_WE_2.6/WE_0_Unclassified_Unmerged",
         help="Path to the folder containing raw human text files."
     )
     parser.add_argument(
@@ -159,13 +159,13 @@ def main():
     parser.add_argument(
         "--ai_file",
         type=str,
-        default="data/ai_data/ai_generated_dataset.jsonl",
+        default="data/generator/ai_generated_dataset.jsonl",
         help="Path to the JSONL file containing AI-generated data."
     )
     parser.add_argument(
         "--output",
         type=str,
-        default="data/authorawarebench.jsonl",
+        default="data/authoraware_benchmark.jsonl",
         help="Path for the output merged JSONL file."
     )
 
@@ -176,6 +176,7 @@ def main():
     ai_file = Path(args.ai_file)
     output_file = Path(args.output)
 
+    output_file.parent.mkdir(parents=True, exist_ok=True)
     metadata_dict, valid_codes = load_human_metadata_and_codes(metadata_file)
     ai_data = load_ai_data(ai_file)
     process_and_merge_data(human_input_dir, output_file, metadata_dict, valid_codes, ai_data)

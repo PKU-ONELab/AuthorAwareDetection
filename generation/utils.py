@@ -1,8 +1,8 @@
-import re 
+import re
 import string
 import copy
 import json
-import pickle 
+import pickle
 import os
 import sys
 import toml
@@ -36,9 +36,9 @@ def normalize_text(s):
 
 def normalize_output(output_text:str) -> str:
    """
-    Remove the special tokens etc for query breaking 
-    Args: 
-        output_text: the llm output string 
+    Remove the special tokens etc for query breaking
+    Args:
+        output_text: the llm output string
     Return:
         normalized_output: the normalized output string
    """
@@ -59,9 +59,9 @@ class DataUtils:
     @staticmethod
     def load_queries(data) -> list:
         """
-        Load query in a batch,list 
+        Load query in a batch,list
         """
-        query_batch = [] 
+        query_batch = []
         for item in data:
             query = item['question']
             query_batch.append(query)
@@ -77,7 +77,7 @@ class DataUtils:
                 answer_list = item['answers']
             answer_batch.append(answer_list)
         return answer_batch
-    
+
     @staticmethod
     def load_contexts(data) -> list:
         if isinstance(data[0],dict):
@@ -91,10 +91,10 @@ class DataUtils:
             return context_batch
         if isinstance(data[0],list):
             return data
-        
 
 
-# IO utils 
+
+# IO utils
 
 def load_variables(toml_file_path):
     try:
@@ -124,7 +124,7 @@ class FileIOHelper:
             assert isinstance(sent_list,list)
             for ctx_item in sent_list:
                 assert isinstance(ctx_item,str)
-                tmp_ctx_list.append({'text':ctx_item})       
+                tmp_ctx_list.append({'text':ctx_item})
             data_reformulated[i]['ctxs'] = tmp_ctx_list
         return data_reformulated
 
@@ -169,7 +169,7 @@ class FileIOHelper:
     def load_pickle(path):
         with open(path, 'rb') as f:
             return pickle.load(f)
-        
+
 
 def makeStringRed(message):
     return f"\033[91m {message}\033[00m"
@@ -188,7 +188,7 @@ def decode_file_name(file_name_str):
         {dataset_name}_{model_name}_{shot_number}_{setting}_{test_num}.json
 
     """
-    
+
     file_name_str = file_name_str.replace(".json","")
     file_name_parts = file_name_str.split("_")
     dataset_name = file_name_parts[0]
@@ -206,9 +206,3 @@ def decode_file_name(file_name_str):
     }
 
     return settings_dict
-
-
-
-
-
-
