@@ -83,3 +83,4 @@ These examples are intentionally tiny and are not benchmark data.
 - `generation/lm.py` maps experiment model nicknames to HuggingFace IDs. Override any entry with `MODEL_PATH_<model_name>` if you keep checkpoints locally.
 - GPT-2 detector weights are downloaded by `detection/models/gpt2_detector/gpt2_detector.py` when missing, or can be supplied with `GPT2_DETECTOR_WEIGHTS_DIR`.
 - LLMDet depends on upstream UniLM/tokenizer components; see `detection/models/llmdet/README.md`.
+- Reused detector implementations and external project notices are summarized in `../THIRD_PARTY_NOTICES.md`.

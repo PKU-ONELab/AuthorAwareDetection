@@ -49,6 +49,7 @@ The smoke test checks Python syntax, shell-script syntax, example schemas, and c
 
 ```bash
 python scripts/quickstart.py
+python detection/detect_cli.py --list-detectors
 cat examples/detector_input.csv
 cat examples/baseline_input.json
 ```

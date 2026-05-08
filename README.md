@@ -26,6 +26,20 @@ The current AI text detection field largely overlooks the influence of author ch
 
 We employ 12 diverse LLMs to generate parallel texts that mirror the demographic profiles of human authors from the ICNALE corpus, creating a controlled environment for bias analysis.
 
+## What you can use immediately
+
+| Goal | Command / entry point | Needs external data? | Needs model/API setup? |
+|---|---|---:|---:|
+| Check the repo and see the detector I/O format | `make quickstart` | No | No |
+| Run syntax/schema/release hygiene checks | `make smoke-test` | No | No |
+| Rebuild the full benchmark locally | `data/scripts/merge_data.py` | ICNALE + HF AI data | No |
+| Run detector inference | `detection/detect_cli.py` | Prepared CSV | Depends on detector |
+| Reproduce evaluation/analysis | `evaluation/`, `analysis/` | Local predictions | No |
+
+## Cite this work
+
+If this repository, benchmark, or detector-output analysis helps your work, please cite the ACL 2025 paper. Copy-paste entries are available in [`CITATION.bib`](CITATION.bib), and GitHub citation metadata is in [`CITATION.cff`](CITATION.cff).
+
 
 ## Quick Start
 
@@ -108,7 +122,7 @@ This repository also includes the code used for data generation, detector infere
 - `preprocessing/`: ICNALE/person-feature preprocessing helper.
 - `examples/`: tiny schema-only inputs for checking CLI formats.
 
-Large checkpoints, cached outputs, and private local paths from the experiment server are intentionally omitted. See `docs/code_release.md` for the release layout, `requirements.txt` for core dependencies, and `requirements-optional.txt` for heavyweight detector/generation extras.
+Large checkpoints, cached outputs, and private local paths from the experiment server are intentionally omitted. See `docs/CODE_RELEASE.md` for the release layout, `THIRD_PARTY_NOTICES.md` for reused detector-code notes, `requirements.txt` for core dependencies, and `requirements-optional.txt` for heavyweight detector/generation extras.
 
 ## License
 

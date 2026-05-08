@@ -8,6 +8,7 @@
 - `requirements.txt`: core dependencies.
 - `requirements-optional.txt`: heavyweight or external optional dependencies.
 - `Makefile`: quickstart, smoke test, release hygiene check, and cleanup commands.
+- `THIRD_PARTY_NOTICES.md`: attribution/license notes for reused detector code and external detector projects.
 - `.gitignore` / `.gitattributes`: generated-artifact exclusions and line-ending rules.
 
 ## Source directories

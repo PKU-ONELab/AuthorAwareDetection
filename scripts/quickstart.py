@@ -15,6 +15,7 @@ from pathlib import Path
 
 REQUIRED_PATHS = [
     "README.md",
+    "THIRD_PARTY_NOTICES.md",
     "docs/GETTING_STARTED.md",
     "docs/DATA.md",
     "docs/REPRODUCIBILITY.md",
@@ -98,6 +99,7 @@ def main() -> None:
     print(f"- Wrote demo output: {output_path.relative_to(root)}")
     print("\nNext commands:")
     print("  make smoke-test")
+    print("  python detection/detect_cli.py --list-detectors")
     print("  python detection/detect_cli.py --model chatgpt-roberta --data_path examples/detector_input.csv --output_path outputs/detection/chatgpt-roberta_predictions.csv")
     print("\nFull reproduction path: docs/REPRODUCIBILITY.md")
 
