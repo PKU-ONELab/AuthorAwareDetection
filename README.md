@@ -38,7 +38,7 @@ pip install -r requirements.txt
 make smoke-test
 ```
 
-For a concise user path, see `docs/GETTING_STARTED.md`. For data provenance and reconstruction notes, see `docs/DATA.md`.
+For a concise user path, see `docs/GETTING_STARTED.md`. For data provenance and reconstruction notes, see `docs/DATA.md`. For reproduction levels and expected local artifacts, see `docs/REPRODUCIBILITY.md`.
 
 ## Data Access
 
