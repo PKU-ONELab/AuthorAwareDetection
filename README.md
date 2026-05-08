@@ -29,9 +29,19 @@ We employ 12 diverse LLMs to generate parallel texts that mirror the demographic
 
 ## Quick Start
 
+The fastest path works immediately after cloning and uses only the Python standard library:
+
 ```bash
 git clone https://github.com/leejamesss/AuthorAwareDetection.git
 cd AuthorAwareDetection
+make quickstart
+```
+
+This checks the release layout and writes a tiny demo output file to `outputs/quickstart/demo_predictions.csv`. The demo score is only a format check; real detector inference is under `detection/`.
+
+Install the research dependencies when you want to run the actual pipeline:
+
+```bash
 python -m venv .venv
 source .venv/bin/activate
 pip install -r requirements.txt

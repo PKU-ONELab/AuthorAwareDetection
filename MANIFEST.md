@@ -7,7 +7,7 @@
 - `CITATION.cff` / `CITATION.bib`: citation metadata for GitHub and BibTeX users.
 - `requirements.txt`: core dependencies.
 - `requirements-optional.txt`: heavyweight or external optional dependencies.
-- `Makefile`: smoke test, release hygiene check, and cleanup commands.
+- `Makefile`: quickstart, smoke test, release hygiene check, and cleanup commands.
 - `.gitignore` / `.gitattributes`: generated-artifact exclusions and line-ending rules.
 
 ## Source directories
