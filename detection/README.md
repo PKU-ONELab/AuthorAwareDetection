@@ -64,6 +64,17 @@ For your own benchmark files, prepare the same two-column CSV and change `--data
 - Missing model/checkpoint: follow the wrapper README under `detection/models/<detector>/` and keep large weights outside git.
 - Output directory does not exist: `detect_cli.py` creates parent directories automatically for `--output_path`.
 
+## Adding a detector
+
+To keep the repository usable like RAID-style detector benchmarks, new detectors should be small registered wrappers rather than one-off scripts.
+
+1. Add the wrapper under `detection/models/<detector_name>/`.
+2. Register the public name in `detection/detector.py`.
+3. Keep heavy imports lazy so `--list-detectors` remains dependency-light.
+4. Return scores in `[0, 1]`, with higher meaning more likely machine-generated.
+5. Document API-key environment variables, checkpoint paths, or GPU assumptions here.
+6. Update `THIRD_PARTY_NOTICES.md` when adapting upstream code.
+
 ## Third-party code and models
 
 Some wrappers adapt upstream open-source detector implementations. See `THIRD_PARTY_NOTICES.md` for attribution and license notes. Model weights/checkpoints are not redistributed in this repository unless explicitly documented.

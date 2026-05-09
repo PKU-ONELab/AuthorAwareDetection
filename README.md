@@ -9,6 +9,12 @@
   <a href="https://huggingface.co/datasets/leejamesssss/AuthorAwareDetectionBench">
     <img src="https://img.shields.io/badge/Dataset-Hugging%20Face-yellow?style=for-the-badge" alt="Hugging Face Dataset">
   </a>
+  <a href="https://github.com/leejamesss/AuthorAwareDetection/actions/workflows/smoke-test.yml">
+    <img src="https://img.shields.io/github/actions/workflow/status/leejamesss/AuthorAwareDetection/smoke-test.yml?label=smoke%20test&style=for-the-badge&logo=githubactions" alt="Smoke test">
+  </a>
+  <a href="https://github.com/leejamesss/AuthorAwareDetection/blob/main/LICENSE">
+    <img src="https://img.shields.io/badge/License-Apache--2.0-green?style=for-the-badge" alt="License">
+  </a>
   <a href="https://github.com/leejamesss/AuthorAwareDetection">
     <img src="https://img.shields.io/badge/GitHub-Repo-black?style=for-the-badge&logo=github" alt="GitHub">
   </a>
@@ -23,6 +29,18 @@
 **AuthorAwareDetection** is the official repository for the ACL 2025 paper [*Who Writes What: Unveiling the Impact of Author Roles on AI-generated Text Detection*](https://aclanthology.org/2025.acl-long.1292.pdf).
 
 The benchmark studies how author-role attributes affect AI-text detector behavior. It pairs human-written ICNALE essays with AI-generated texts from 12 LLMs under matched author profiles, covering attributes such as gender, CEFR proficiency, academic field, and language environment.
+
+## Benchmark at a glance
+
+| Item | Description |
+|---|---|
+| Research question | How author-role attributes change AI-generated text detector behavior. |
+| Source corpus | ICNALE Written English Corpus, obtained separately under ICNALE terms. |
+| Released AI data | Author-aware generations hosted on Hugging Face. |
+| Author-role attributes | CEFR proficiency, gender/sex metadata, genre/academic field, language environment, and related profile codes. |
+| Generation scale | 12 LLMs under matched author-profile prompts. |
+| Detector coverage | Classifier, likelihood/statistical, perturbation, API, and RAID-compatible evaluation paths. |
+| Public-release boundary | Code, prompts, metadata, and AI-generated data are public; raw ICNALE human texts, checkpoints, API keys, and cached outputs are not. |
 
 ## What is included
 
@@ -78,6 +96,17 @@ python detection/detect_cli.py --list-detectors
 | Compute evaluation / analysis | `evaluation/`, `analysis/` | Local predictions | Optional RAID package |
 
 A new user should start with [`docs/GETTING_STARTED.md`](docs/GETTING_STARTED.md). Full data and reproduction details are in [`docs/DATA.md`](docs/DATA.md) and [`docs/REPRODUCIBILITY.md`](docs/REPRODUCIBILITY.md).
+
+## Command map
+
+| Task | Command | Output |
+|---|---|---|
+| First run / schema demo | `make quickstart` | `outputs/quickstart/demo_predictions.csv` |
+| Public-release smoke test | `make smoke-test` | syntax, schema, shell, and hygiene checks |
+| List detector names | `python detection/detect_cli.py --list-detectors` | detector registry printed to stdout |
+| Run detector wrapper | `python detection/detect_cli.py --model chatgpt-roberta --data_path examples/detector_input.csv --output_path outputs/detection/example.csv` | prediction CSV |
+| Rebuild full local benchmark | `python data/scripts/merge_data.py ...` | ignored local JSONL benchmark |
+| Evaluate predictions | `python evaluation/evaluate_cli.py ...` | RAID-style evaluation output |
 
 ## Data access
 
@@ -148,6 +177,10 @@ human_prediction, ai_prediction
 ```
 
 Scores are in `[0, 1]`, where higher means more likely machine-generated. Some detectors need additional setup: API-key detectors require environment variables such as `GPTZERO_API_KEY`, and heavier detectors such as DetectGPT / Fast-DetectGPT / Binoculars need local model or GPU setup. See [`detection/README.md`](detection/README.md).
+
+### Adding a custom detector
+
+RAID-style detector repos make extension obvious, so this release follows the same pattern: keep custom detector logic behind a small function/class, register the name in `detection/detector.py`, and preserve the shared CSV contract. A detector should accept paired text rows and emit scores in `[0, 1]`, where higher means more likely machine-generated. Do not commit model checkpoints, API keys, or cached predictions; put those under ignored local paths such as `outputs/` or a user-specified checkpoint directory.
 
 ## Repository layout
 

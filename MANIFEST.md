@@ -7,8 +7,11 @@
 - `CITATION.cff` / `CITATION.bib`: citation metadata for GitHub and BibTeX users.
 - `requirements.txt`: core dependencies.
 - `requirements-optional.txt`: heavyweight or external optional dependencies.
+- `pyproject.toml`: formatter/test-tool metadata for contributors; this release is not packaged as a PyPI library.
 - `Makefile`: quickstart, smoke test, release hygiene check, and cleanup commands.
 - `THIRD_PARTY_NOTICES.md`: attribution/license notes for reused detector code and external detector projects.
+- `CONTRIBUTING.md`: public contribution, detector-wrapper, and data-boundary guidelines.
+- `.github/`: smoke-test workflow plus issue and pull-request templates.
 - `.gitignore` / `.gitattributes`: generated-artifact exclusions and line-ending rules.
 
 ## Source directories
