@@ -207,4 +207,4 @@ Please also credit the original ICNALE corpus when using reconstructed human-tex
 }
 ```
 
-Copy-paste citation files are also provided in [`CITATION.bib`](CITATION.bib) and [`CITATION.cff`](CITATION.cff).
+Copy-paste citation files are also provided in [`CITATION.bib`](CITATION.bib) and [`CITATION.cff`](CITATION.cff). If you use the RAID evaluation interface or RAID-referenced detector implementations in this release, also cite RAID; see [`THIRD_PARTY_NOTICES.md`](THIRD_PARTY_NOTICES.md).

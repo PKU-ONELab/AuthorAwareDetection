@@ -15,7 +15,33 @@ This file is meant to make reuse safer and clearer for downstream users. If you 
 | `detection/models/radar/` | RADAR detector wrapper | Check upstream paper/project license and cite the original work. | Model/checkpoint setup is external. |
 | `detection/models/llmdet/` | LLMDet / UniLM components | Requires upstream UniLM/tokenizer components. | See `detection/models/llmdet/README.md`; no UniLM source tree or checkpoint is vendored. |
 | `detection/models/gpt2_detector/` | GPT-2 detector wrapper | Uses external model weights. | Weights can be downloaded or supplied locally via `GPT2_DETECTOR_WEIGHTS_DIR`. |
+| Detector evaluation interface / detector implementation reference | RAID by Liam Dugan et al., https://github.com/liamdugan/raid | MIT License; cite the ACL 2024 RAID paper when using RAID-derived evaluation code, detector interfaces, or detector references. | This release uses the RAID evaluation package through `evaluation/evaluate_cli.py` and follows RAID's public detector/evaluation interface conventions where applicable. |
 | API detectors: `gptzero`, `zerogpt`, `originality_ai`, `winston_ai` | Commercial detector APIs | Subject to each service's terms. | API keys are read from environment variables and are not included. |
+
+## RAID citation
+
+If you use the detector evaluation interface, RAID-derived references, or compare against RAID-style detector behavior, please also cite:
+
+```bibtex
+@inproceedings{dugan-etal-2024-raid,
+    title = "{RAID}: A Shared Benchmark for Robust Evaluation of Machine-Generated Text Detectors",
+    author = "Dugan, Liam  and
+      Hwang, Alyssa  and
+      Trhl{\'\i}k, Filip  and
+      Zhu, Andrew  and
+      Ludan, Josh Magnus  and
+      Xu, Hainiu  and
+      Ippolito, Daphne  and
+      Callison-Burch, Chris",
+    booktitle = "Proceedings of the 62nd Annual Meeting of the Association for Computational Linguistics (Volume 1: Long Papers)",
+    month = aug,
+    year = "2024",
+    address = "Bangkok, Thailand",
+    publisher = "Association for Computational Linguistics",
+    url = "https://aclanthology.org/2024.acl-long.674",
+    pages = "12463--12492"
+}
+```
 
 ## Fast-DetectGPT reference statistics
 

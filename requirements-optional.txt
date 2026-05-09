@@ -5,8 +5,8 @@
 aiohttp
 vllm
 
-# RAID evaluation package, if available in your environment
-raid
+# RAID evaluation package; imports as `raid`
+raid-bench
 
 # LLMDet depends on upstream UniLM. Install from the official UniLM source tree
 # if this package is not available through your Python package index.
