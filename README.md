@@ -112,11 +112,10 @@ python data/scripts/merge_data.py \
 
 ## Code Release
 
-This repository also includes the code used for data generation, detector inference, baseline training, and evaluation:
+This repository also includes the code used for data generation, detector inference, evaluation, and analysis:
 
 - `generation/`: prompt construction, author-role prompt templates, and vLLM-based AI text generation.
 - `detection/`: detector runner plus detector wrappers for GPT-2 detector, GLTR, ChatGPT-RoBERTa, DetectGPT, Fast-DetectGPT/Fast-DetectLLM, LLMDet, RADAR, Binoculars, and API-based detectors.
-- `baselines/classical_ml/`: TF-IDF and linguistic-feature classical ML baselines.
 - `analysis/`: aggregation, statistics, and hypothesis-testing scripts.
 - `evaluation/`: evaluation CLI.
 - `preprocessing/`: ICNALE/person-feature preprocessing helper.

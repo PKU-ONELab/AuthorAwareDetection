@@ -15,7 +15,6 @@
 
 - `generation/`: prompt construction, author-role prompt templates, and vLLM generation scripts.
 - `detection/`: detector CLI and detector wrappers.
-- `baselines/classical_ml/`: classical ML baselines.
 - `evaluation/`: evaluation CLI.
 - `analysis/`: aggregation, statistics, and hypothesis tests.
 - `preprocessing/`: ICNALE/person-feature preprocessing helper.

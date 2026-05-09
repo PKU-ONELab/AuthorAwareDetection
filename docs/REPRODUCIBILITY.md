@@ -10,7 +10,7 @@ Different users will have different access to ICNALE, GPUs, and commercial detec
 2. **Repository sanity check, no external data or keys.** Run `make smoke-test` to verify that the released code parses, compiles, and has no obvious private-path/secret leftovers.
 3. **Data reconstruction.** Download ICNALE separately, download the public AI-generated data from Hugging Face, then run `data/scripts/merge_data.py` to rebuild the full benchmark JSONL locally. See `docs/DATA.md` and `data/README.md`.
 4. **Detector inference.** Run `detection/detect_cli.py` or `detection/detect.bash` on a prepared CSV. Lightweight Hugging Face detectors can run directly; API detectors need keys; DetectGPT/Fast-DetectGPT-style methods need local GPU/model setup.
-5. **Baseline/evaluation/analysis.** Use `baselines/classical_ml/`, `evaluation/`, and `analysis/` to regenerate prediction summaries, subgroup metrics, and hypothesis-test tables from local outputs.
+5. **Evaluation/analysis.** Use `evaluation/` and `analysis/` to regenerate prediction summaries, subgroup metrics, and hypothesis-test tables from local detector outputs.
 
 ## No-key smoke test
 
@@ -38,9 +38,8 @@ make smoke-test
 
 # 3. Inspect input schemas
 python - <<'PY'
-import csv, json
+import csv
 print(next(csv.DictReader(open('examples/detector_input.csv'))))
-print(json.load(open('examples/baseline_input.json'))[0])
 PY
 ```
 

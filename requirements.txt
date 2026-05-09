@@ -13,10 +13,6 @@ toml
 requests
 wget
 
-# Classical baselines
-optuna
-xgboost
-lightgbm
 
 # Common model-wrapper dependencies. Install a platform-specific torch build when needed.
 torch

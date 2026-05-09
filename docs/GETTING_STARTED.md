@@ -51,7 +51,6 @@ The smoke test checks Python syntax, shell-script syntax, example schemas, and c
 python scripts/quickstart.py
 python detection/detect_cli.py --list-detectors
 cat examples/detector_input.csv
-cat examples/baseline_input.json
 ```
 
 ## 5. Run a detector on your own prepared CSV
