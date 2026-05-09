@@ -30,29 +30,17 @@
 
 The benchmark studies how author-role attributes affect AI-text detector behavior. It pairs human-written ICNALE essays with AI-generated texts from 12 LLMs under matched author profiles, covering attributes such as gender, CEFR proficiency, academic field, and language environment.
 
-## Benchmark at a glance
-
-| Item | Description |
-|---|---|
-| Research question | How author-role attributes change AI-generated text detector behavior. |
-| Source corpus | ICNALE Written English Corpus, obtained separately under ICNALE terms. |
-| Released AI data | Author-aware generations hosted on Hugging Face. |
-| Author-role attributes | CEFR proficiency, gender/sex metadata, genre/academic field, language environment, and related profile codes. |
-| Generation scale | 12 LLMs under matched author-profile prompts. |
-| Detector coverage | Classifier, likelihood/statistical, perturbation, API, and RAID-compatible evaluation paths. |
-| Public-release boundary | Code, prompts, metadata, and AI-generated data are public; raw ICNALE human texts, checkpoints, API keys, and cached outputs are not. |
-
 ## What is included
 
-| Part | Included here? | Notes |
-|---|---:|---|
-| AI-generated benchmark data | Yes | Hosted on Hugging Face: [`leejamesssss/AuthorAwareDetectionBench`](https://huggingface.co/datasets/leejamesssss/AuthorAwareDetectionBench). |
-| Human metadata / author-role codes | Yes | `data/metadata/` and `data/author_roles/`. |
-| Original ICNALE human texts | No | ICNALE terms require users to download the corpus separately. |
-| Generation code | Yes | `generation/`. |
-| Detector wrappers / detector CLI | Yes | `detection/`. Heavy models and commercial API keys are not included. |
-| Evaluation / analysis scripts | Yes | `evaluation/` and `analysis/`. |
-| Cached outputs, checkpoints, local paths | No | Generated artifacts are intentionally ignored. |
+| Part | Location | Notes |
+|---|---|---|
+| AI-generated benchmark data | [Hugging Face](https://huggingface.co/datasets/leejamesssss/AuthorAwareDetectionBench) | Public generated data. |
+| Human metadata / author-role codes | `data/` | Metadata and role dictionaries. |
+| Generation code | `generation/` | Author-aware prompt construction and generation helpers. |
+| Detector wrappers | `detection/` | Local/API detector entry points. |
+| Evaluation and analysis | `evaluation/`, `analysis/` | Metrics, aggregation, and subgroup statistics. |
+
+Original ICNALE human texts are not redistributed; download them separately under ICNALE terms for full reconstruction. Model checkpoints and API keys are not included.
 
 ## Quick start
 
@@ -96,17 +84,6 @@ python detection/detect_cli.py --list-detectors
 | Compute evaluation / analysis | `evaluation/`, `analysis/` | Local predictions | Optional RAID package |
 
 A new user should start with [`docs/GETTING_STARTED.md`](docs/GETTING_STARTED.md). Full data and reproduction details are in [`docs/DATA.md`](docs/DATA.md) and [`docs/REPRODUCIBILITY.md`](docs/REPRODUCIBILITY.md).
-
-## Command map
-
-| Task | Command | Output |
-|---|---|---|
-| First run / schema demo | `make quickstart` | `outputs/quickstart/demo_predictions.csv` |
-| Public-release smoke test | `make smoke-test` | syntax, schema, shell, and hygiene checks |
-| List detector names | `python detection/detect_cli.py --list-detectors` | detector registry printed to stdout |
-| Run detector wrapper | `python detection/detect_cli.py --model chatgpt-roberta --data_path examples/detector_input.csv --output_path outputs/detection/example.csv` | prediction CSV |
-| Rebuild full local benchmark | `python data/scripts/merge_data.py ...` | ignored local JSONL benchmark |
-| Evaluate predictions | `python evaluation/evaluate_cli.py ...` | RAID-style evaluation output |
 
 ## Data access
 
@@ -180,7 +157,7 @@ Scores are in `[0, 1]`, where higher means more likely machine-generated. Some d
 
 ### Adding a custom detector
 
-RAID-style detector repos make extension obvious, so this release follows the same pattern: keep custom detector logic behind a small function/class, register the name in `detection/detector.py`, and preserve the shared CSV contract. A detector should accept paired text rows and emit scores in `[0, 1]`, where higher means more likely machine-generated. Do not commit model checkpoints, API keys, or cached predictions; put those under ignored local paths such as `outputs/` or a user-specified checkpoint directory.
+Register the detector name in `detection/detector.py`, keep optional imports lazy, and preserve the shared CSV contract. See [`detection/README.md`](detection/README.md) for the checklist.
 
 ## Repository layout
 
@@ -196,7 +173,7 @@ docs/              getting-started, data, and reproducibility notes
 scripts/           quickstart and release-hygiene helpers
 ```
 
-Large checkpoints, cached predictions, generated outputs, private corpus files, and local paths from the experiment server are intentionally omitted.
+See [`MANIFEST.md`](MANIFEST.md) for the full file inventory.
 
 ## License
 
@@ -227,17 +204,4 @@ If this benchmark, code, or detector-output analysis helps your work, please cit
 }
 ```
 
-Please also credit the original ICNALE corpus when using reconstructed human-text data:
-
-```bibtex
-@article{ishikawa2013icnale,
-  author = {Ishikawa, Shin'ichiro},
-  title = {The ICNALE and sophisticated contrastive interlanguage analysis of Asian learners of English},
-  journal = {Learner corpus studies in Asia and the world},
-  volume = {1},
-  year = {2013},
-  pages = {91--118}
-}
-```
-
-Copy-paste citation files are also provided in [`CITATION.bib`](CITATION.bib) and [`CITATION.cff`](CITATION.cff). If you use the RAID evaluation interface or RAID-referenced detector implementations in this release, also cite RAID; see [`THIRD_PARTY_NOTICES.md`](THIRD_PARTY_NOTICES.md).
+Copy-paste citation files are also provided in [`CITATION.bib`](CITATION.bib) and [`CITATION.cff`](CITATION.cff). Please also credit ICNALE when using reconstructed human-text data. If you use the RAID evaluation interface or RAID-referenced detector implementations in this release, also cite RAID; see [`THIRD_PARTY_NOTICES.md`](THIRD_PARTY_NOTICES.md).
