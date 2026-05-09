@@ -7,43 +7,38 @@
     <img src="https://img.shields.io/badge/Paper-ACL%202025-blue?style=for-the-badge&logo=adobeacrobatreader" alt="Paper">
   </a>
   <a href="https://huggingface.co/datasets/leejamesssss/AuthorAwareDetectionBench">
-    <img src="https://img.shields.io/badge/Dataset-%F0%9F%A4%97%20Hugging%20Face-yellow?style=for-the-badge" alt="HuggingFace Dataset">
+    <img src="https://img.shields.io/badge/Dataset-Hugging%20Face-yellow?style=for-the-badge" alt="Hugging Face Dataset">
   </a>
   <a href="https://github.com/leejamesss/AuthorAwareDetection">
     <img src="https://img.shields.io/badge/GitHub-Repo-black?style=for-the-badge&logo=github" alt="GitHub">
   </a>
 </p>
 
-<img src="assets/teaser.jpg" alt="Teaser Image" style="width: 100%; height: auto; border-radius: 10px;" />
+<img src="assets/teaser.jpg" alt="AuthorAwareDetection teaser" style="width: 100%; height: auto; border-radius: 10px;" />
 
 </div>
 
-
 ## Overview
-**AuthorAwareDetection** is the official repository for the ACL 2025 paper *"[Who Writes What: Unveiling the Impact of Author Roles on AI-generated Text Detection](https://aclanthology.org/2025.acl-long.1292.pdf)"*.
 
-The current AI text detection field largely overlooks the influence of author characteristics. **AuthorAwareDetectionBench** is a benchmark designed to investigate how sociolinguistic attributes, including Gender, CEFR Proficiency, Academic Field, and Language Environment, impact the performance of AI text detectors.
+**AuthorAwareDetection** is the official repository for the ACL 2025 paper [*Who Writes What: Unveiling the Impact of Author Roles on AI-generated Text Detection*](https://aclanthology.org/2025.acl-long.1292.pdf).
 
-We employ 12 diverse LLMs to generate parallel texts that mirror the demographic profiles of human authors from the ICNALE corpus, creating a controlled environment for bias analysis.
+The benchmark studies how author-role attributes affect AI-text detector behavior. It pairs human-written ICNALE essays with AI-generated texts from 12 LLMs under matched author profiles, covering attributes such as gender, CEFR proficiency, academic field, and language environment.
 
-## What you can use immediately
+## What is included
 
-| Goal | Command / entry point | Needs external data? | Needs model/API setup? |
-|---|---|---:|---:|
-| Check the repo and see the detector I/O format | `make quickstart` | No | No |
-| Run syntax/schema/release hygiene checks | `make smoke-test` | No | No |
-| Rebuild the full benchmark locally | `data/scripts/merge_data.py` | ICNALE + HF AI data | No |
-| Run detector inference | `detection/detect_cli.py` | Prepared CSV | Depends on detector |
-| Reproduce evaluation/analysis | `evaluation/`, `analysis/` | Local predictions | No |
+| Part | Included here? | Notes |
+|---|---:|---|
+| AI-generated benchmark data | Yes | Hosted on Hugging Face: [`leejamesssss/AuthorAwareDetectionBench`](https://huggingface.co/datasets/leejamesssss/AuthorAwareDetectionBench). |
+| Human metadata / author-role codes | Yes | `data/metadata/` and `data/author_roles/`. |
+| Original ICNALE human texts | No | ICNALE terms require users to download the corpus separately. |
+| Generation code | Yes | `generation/`. |
+| Detector wrappers / detector CLI | Yes | `detection/`. Heavy models and commercial API keys are not included. |
+| Evaluation / analysis scripts | Yes | `evaluation/` and `analysis/`. |
+| Cached outputs, checkpoints, local paths | No | Generated artifacts are intentionally ignored. |
 
-## Cite this work
+## Quick start
 
-If this repository, benchmark, or detector-output analysis helps your work, please cite the ACL 2025 paper. Copy-paste entries are available in [`CITATION.bib`](CITATION.bib), and GitHub citation metadata is in [`CITATION.cff`](CITATION.cff).
-
-
-## Quick Start
-
-The fastest path works immediately after cloning and uses only the Python standard library:
+This works immediately after cloning. It uses only the Python standard library and checks that the repository layout and detector input/output format are intact.
 
 ```bash
 git clone https://github.com/leejamesss/AuthorAwareDetection.git
@@ -51,89 +46,132 @@ cd AuthorAwareDetection
 make quickstart
 ```
 
-This checks the release layout and writes a tiny demo output file to `outputs/quickstart/demo_predictions.csv`. The demo score is only a format check; real detector inference is under `detection/`.
+Expected result:
 
-Install the research dependencies when you want to run the actual pipeline:
+```text
+AuthorAwareDetection quickstart OK
+- Read example input: examples/detector_input.csv
+- Wrote demo output: outputs/quickstart/demo_predictions.csv
+```
+
+The quickstart output is only a format demo, not a real detector score.
+
+For the actual code path:
 
 ```bash
 python -m venv .venv
 source .venv/bin/activate
 pip install -r requirements.txt
 make smoke-test
+python detection/detect_cli.py --list-detectors
 ```
 
-For a concise user path, see `docs/GETTING_STARTED.md`. For data provenance and reconstruction notes, see `docs/DATA.md`. For reproduction levels and expected local artifacts, see `docs/REPRODUCIBILITY.md`.
+## Reproduction paths
 
-## Data Access
+| Goal | Command / entry point | Requires external data? | Requires model/API setup? |
+|---|---|---:|---:|
+| Inspect repo + I/O format | `make quickstart` | No | No |
+| Run release sanity checks | `make smoke-test` | No | No |
+| Load AI-generated data only | `datasets.load_dataset(...)` | No | No |
+| Rebuild full Human + AI benchmark | `data/scripts/merge_data.py` | ICNALE + HF AI JSONL | No |
+| Run detector inference | `detection/detect_cli.py` | Prepared CSV | Depends on detector |
+| Compute evaluation / analysis | `evaluation/`, `analysis/` | Local predictions | Optional RAID package |
 
-### 1. AI-Generated Data Only
+A new user should start with [`docs/GETTING_STARTED.md`](docs/GETTING_STARTED.md). Full data and reproduction details are in [`docs/DATA.md`](docs/DATA.md) and [`docs/REPRODUCIBILITY.md`](docs/REPRODUCIBILITY.md).
 
-We host the **AI-generated portion** of the benchmark directly on Hugging Face. You can load it easily via:
+## Data access
+
+### AI-generated data only
 
 ```python
 from datasets import load_dataset
 
-# Loads only the AI-generated samples
 dataset = load_dataset("leejamesssss/AuthorAwareDetectionBench", split="train")
 ```
 
-### 2. Full Benchmark Reproduction (Human + AI)
+The raw JSONL file is also available from Hugging Face:
 
-Due to the **ICNALE Terms of Use**, we cannot distribute the original human texts. To reproduce the full benchmark, please follow these steps:
+```bash
+mkdir -p data/generator
+curl -L \
+  https://huggingface.co/datasets/leejamesssss/AuthorAwareDetectionBench/resolve/main/ai_generated_dataset.jsonl \
+  -o data/generator/ai_generated_dataset.jsonl
+```
 
-#### Step 1: Prepare the Data
+### Full benchmark reconstruction
 
-1. **Download Human Data:** Obtain the **[ICNALE Written English Corpus](http://language.sakura.ne.jp/icnale/download.html)** (specifically the Written Essays (WE) v2.6 module's `WE_0_Unclassified_Unmerged` folder) from the official website.
+The full benchmark requires the ICNALE Written English Corpus, which cannot be redistributed here.
 
-2. **Download AI Data:** Download the `ai_generated_dataset.jsonl` from our [huggingface repo](https://huggingface.co/datasets/leejamesssss/AuthorAwareDetectionBench/tree/main).
-
-3. **Clone Our Repository:** Get the processing scripts and metadata:
-
-   ```bash
-   git clone https://github.com/leejamesss/AuthorAwareDetection.git
-   cd AuthorAwareDetection
-   ```
-
-#### Step 2: Merge the Datasets
-
-Use the provided script to align human texts with metadata and merge them with our AI dataset:
+1. Download the ICNALE Written Essays v2.6 module from the [official ICNALE website](http://language.sakura.ne.jp/icnale/download.html).
+2. Locate the `WE_0_Unclassified_Unmerged` folder.
+3. Download `ai_generated_dataset.jsonl` from the Hugging Face dataset.
+4. Merge the locally downloaded human texts with the released AI data:
 
 ```bash
 python data/scripts/merge_data.py \
-  --human_input_dir "/path/to/your/ICNALE_WE_2.6/WE_0_Unclassified_Unmerged" \
-  --metadata_file "data/metadata/human_metadata.csv" \
-  --ai_file "/path/to/downloaded/ai_generated_dataset.jsonl" \
-  --output "data/authoraware_benchmark.jsonl"
+  --human_input_dir /path/to/ICNALE_WE_2.6/WE_0_Unclassified_Unmerged \
+  --metadata_file data/metadata/human_metadata.csv \
+  --ai_file data/generator/ai_generated_dataset.jsonl \
+  --output data/authoraware_benchmark.jsonl
 ```
 
-> **Note:** The `human_metadata.csv` is included in our GitHub repository. Ensure you point to the correct paths for your downloaded files.
+Keep reconstructed human text and merged benchmark files out of git. They are ignored by default.
 
+## Running detectors
 
+Detector input is a CSV with paired columns:
 
-## Code Release
+```csv
+human_text,ai_text
+"human-written text","machine-generated text"
+```
 
-This repository also includes the code used for data generation, detector inference, evaluation, and analysis:
+List available detector names:
 
-- `generation/`: prompt construction, author-role prompt templates, and vLLM-based AI text generation.
-- `detection/`: detector runner plus detector wrappers for GPT-2 detector, GLTR, ChatGPT-RoBERTa, DetectGPT, Fast-DetectGPT/Fast-DetectLLM, LLMDet, RADAR, Binoculars, and API-based detectors.
-- `analysis/`: aggregation, statistics, and hypothesis-testing scripts.
-- `evaluation/`: evaluation CLI.
-- `preprocessing/`: ICNALE/person-feature preprocessing helper.
-- `examples/`: tiny schema-only inputs for checking CLI formats.
+```bash
+python detection/detect_cli.py --list-detectors
+```
 
-Large checkpoints, cached outputs, and private local paths from the experiment server are intentionally omitted. See `docs/GETTING_STARTED.md` and `docs/REPRODUCIBILITY.md` for usage/reproduction notes, `THIRD_PARTY_NOTICES.md` for reused detector-code notes, `requirements.txt` for core dependencies, and `requirements-optional.txt` for heavyweight detector/generation extras.
+Run one detector:
+
+```bash
+python detection/detect_cli.py \
+  --model chatgpt-roberta \
+  --data_path examples/detector_input.csv \
+  --output_path outputs/detection/chatgpt-roberta_example.csv
+```
+
+Detector outputs add:
+
+```text
+human_prediction, ai_prediction
+```
+
+Scores are in `[0, 1]`, where higher means more likely machine-generated. Some detectors need additional setup: API-key detectors require environment variables such as `GPTZERO_API_KEY`, and heavier detectors such as DetectGPT / Fast-DetectGPT / Binoculars need local model or GPU setup. See [`detection/README.md`](detection/README.md).
+
+## Repository layout
+
+```text
+generation/        author-aware prompt construction and AI-text generation
+preprocessing/     ICNALE/person-feature preprocessing helpers
+data/              released metadata, author-role dictionaries, merge script
+detection/         detector CLI and detector wrappers
+evaluation/        evaluation helpers
+analysis/          aggregation, subgroup statistics, hypothesis tests
+examples/          tiny schema-only files for quickstart/smoke tests
+docs/              getting-started, data, and reproducibility notes
+scripts/           quickstart and release-hygiene helpers
+```
+
+Large checkpoints, cached predictions, generated outputs, private corpus files, and local paths from the experiment server are intentionally omitted.
 
 ## License
 
-This dataset is licensed under **CC BY-NC 4.0** (AI text & metadata). Code in this repository is licensed under **Apache-2.0**, consistent with the `LICENSE` file.
-
-> **Note:** Consistent with the [ICNALE Terms of Use](http://language.sakura.ne.jp/icnale/), this repository does not distribute original human-authored texts. Researchers must obtain the ICNALE corpus separately to reproduce the full benchmark.
-
-
+Code in this repository is licensed under **Apache-2.0**, consistent with [`LICENSE`](LICENSE). The released AI text and metadata are licensed under **CC BY-NC 4.0**. Original ICNALE human-authored texts are governed by the [ICNALE Terms of Use](http://language.sakura.ne.jp/icnale/) and must be obtained separately.
 
 ## Citation
 
-If you use this dataset or code in your research, please cite our paper. Citation files are also provided as `CITATION.cff` and `CITATION.bib`:
+If this benchmark, code, or detector-output analysis helps your work, please cite:
 
 ```bibtex
 @inproceedings{li-wan-2025-writes,
@@ -156,15 +194,17 @@ If you use this dataset or code in your research, please cite our paper. Citatio
 }
 ```
 
-Please also credit the original ICNALE corpus:
+Please also credit the original ICNALE corpus when using reconstructed human-text data:
 
-```
+```bibtex
 @article{ishikawa2013icnale,
   author = {Ishikawa, Shin'ichiro},
   title = {The ICNALE and sophisticated contrastive interlanguage analysis of Asian learners of English},
   journal = {Learner corpus studies in Asia and the world},
   volume = {1},
   year = {2013},
-  pages = {91-118}
+  pages = {91--118}
 }
 ```
+
+Copy-paste citation files are also provided in [`CITATION.bib`](CITATION.bib) and [`CITATION.cff`](CITATION.cff).
