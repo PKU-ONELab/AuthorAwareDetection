@@ -122,7 +122,7 @@ This repository also includes the code used for data generation, detector infere
 - `preprocessing/`: ICNALE/person-feature preprocessing helper.
 - `examples/`: tiny schema-only inputs for checking CLI formats.
 
-Large checkpoints, cached outputs, and private local paths from the experiment server are intentionally omitted. See `docs/CODE_RELEASE.md` for the release layout, `THIRD_PARTY_NOTICES.md` for reused detector-code notes, `requirements.txt` for core dependencies, and `requirements-optional.txt` for heavyweight detector/generation extras.
+Large checkpoints, cached outputs, and private local paths from the experiment server are intentionally omitted. See `docs/GETTING_STARTED.md` and `docs/REPRODUCIBILITY.md` for usage/reproduction notes, `THIRD_PARTY_NOTICES.md` for reused detector-code notes, `requirements.txt` for core dependencies, and `requirements-optional.txt` for heavyweight detector/generation extras.
 
 ## License
 

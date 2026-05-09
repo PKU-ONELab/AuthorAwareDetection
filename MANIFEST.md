@@ -21,7 +21,7 @@
 - `preprocessing/`: ICNALE/person-feature preprocessing helper.
 - `data/`: public metadata and merge helper only.
 - `examples/`: tiny schema-only examples.
-- `docs/`: getting-started, data, reproducibility, and code-release notes.
+- `docs/`: getting-started, data, and reproducibility notes.
 - `scripts/`: release hygiene helper scripts.
 
 ## Excluded from git

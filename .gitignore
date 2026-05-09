@@ -17,6 +17,12 @@ venv/
 .vscode/
 .idea/
 
+# Local release notes not meant for publication
+CODE_RELEASE.md
+docs/CODE_RELEASE.md
+RELEASE_NOTES_INTERNAL.md
+release_notes_internal.md
+
 # Generated experiment artifacts
 outputs/
 results/
