@@ -5,7 +5,7 @@
 - `data/metadata/human_metadata.csv`: released metadata used to align author attributes.
 - `data/author_roles/`: role-code dictionaries used to reconstruct author-aware generation prompts.
 - `data/scripts/merge_data.py`: helper script for merging locally obtained ICNALE texts with the released AI-generated samples.
-- Hugging Face dataset: https://huggingface.co/datasets/leejamesssss/AuthorAwareDetectionBench
+- Hugging Face dataset: https://huggingface.co/datasets/PKU-ONELab/AuthorAwareDetectionBench
 
 ## What is not included
 

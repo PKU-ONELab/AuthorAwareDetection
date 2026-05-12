@@ -6,16 +6,16 @@
   <a href="https://aclanthology.org/2025.acl-long.1292.pdf">
     <img src="https://img.shields.io/badge/Paper-ACL%202025-blue?style=for-the-badge&logo=adobeacrobatreader" alt="Paper">
   </a>
-  <a href="https://huggingface.co/datasets/leejamesssss/AuthorAwareDetectionBench">
+  <a href="https://huggingface.co/datasets/PKU-ONELab/AuthorAwareDetectionBench">
     <img src="https://img.shields.io/badge/Dataset-Hugging%20Face-yellow?style=for-the-badge" alt="Hugging Face Dataset">
   </a>
-  <a href="https://github.com/leejamesss/AuthorAwareDetection/actions/workflows/smoke-test.yml">
-    <img src="https://img.shields.io/github/actions/workflow/status/leejamesss/AuthorAwareDetection/smoke-test.yml?label=smoke%20test&style=for-the-badge&logo=githubactions" alt="Smoke test">
+  <a href="https://github.com/PKU-ONELab/AuthorAwareDetection/actions/workflows/smoke-test.yml">
+    <img src="https://img.shields.io/github/actions/workflow/status/PKU-ONELab/AuthorAwareDetection/smoke-test.yml?label=smoke%20test&style=for-the-badge&logo=githubactions" alt="Smoke test">
   </a>
-  <a href="https://github.com/leejamesss/AuthorAwareDetection/blob/main/LICENSE">
+  <a href="https://github.com/PKU-ONELab/AuthorAwareDetection/blob/main/LICENSE">
     <img src="https://img.shields.io/badge/License-Apache--2.0-green?style=for-the-badge" alt="License">
   </a>
-  <a href="https://github.com/leejamesss/AuthorAwareDetection">
+  <a href="https://github.com/PKU-ONELab/AuthorAwareDetection">
     <img src="https://img.shields.io/badge/GitHub-Repo-black?style=for-the-badge&logo=github" alt="GitHub">
   </a>
 </p>
@@ -34,7 +34,7 @@ The benchmark studies how author-role attributes affect AI-text detector behavio
 
 | Part | Location | Notes |
 |---|---|---|
-| AI-generated benchmark data | [Hugging Face](https://huggingface.co/datasets/leejamesssss/AuthorAwareDetectionBench) | Public generated data. |
+| AI-generated benchmark data | [Hugging Face](https://huggingface.co/datasets/PKU-ONELab/AuthorAwareDetectionBench) | Public generated data. |
 | Human metadata / author-role codes | `data/` | Metadata and role dictionaries. |
 | Generation code | `generation/` | Author-aware prompt construction and generation helpers. |
 | Detector wrappers | `detection/` | Local/API detector entry points. |
@@ -47,7 +47,7 @@ Original ICNALE human texts are not redistributed; download them separately unde
 This works immediately after cloning. It uses only the Python standard library and checks that the repository layout and detector input/output format are intact.
 
 ```bash
-git clone https://github.com/leejamesss/AuthorAwareDetection.git
+git clone https://github.com/PKU-ONELab/AuthorAwareDetection.git
 cd AuthorAwareDetection
 make quickstart
 ```
@@ -92,7 +92,7 @@ A new user should start with [`docs/GETTING_STARTED.md`](docs/GETTING_STARTED.md
 ```python
 from datasets import load_dataset
 
-dataset = load_dataset("leejamesssss/AuthorAwareDetectionBench", split="train")
+dataset = load_dataset("PKU-ONELab/AuthorAwareDetectionBench", split="train")
 ```
 
 The raw JSONL file is also available from Hugging Face:
@@ -100,7 +100,7 @@ The raw JSONL file is also available from Hugging Face:
 ```bash
 mkdir -p data/generator
 curl -L \
-  https://huggingface.co/datasets/leejamesssss/AuthorAwareDetectionBench/resolve/main/ai_generated_dataset.jsonl \
+  https://huggingface.co/datasets/PKU-ONELab/AuthorAwareDetectionBench/resolve/main/ai_generated_dataset.jsonl \
   -o data/generator/ai_generated_dataset.jsonl
 ```
 

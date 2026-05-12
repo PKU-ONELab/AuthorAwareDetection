@@ -7,7 +7,7 @@ authors:
     given-names: Jiatao
   - family-names: Wan
     given-names: Xiaojun
-repository-code: "https://github.com/leejamesss/AuthorAwareDetection"
+repository-code: "https://github.com/PKU-ONELab/AuthorAwareDetection"
 url: "https://aclanthology.org/2025.acl-long.1292/"
 doi: "10.18653/v1/2025.acl-long.1292"
 date-released: "2025-07-01"

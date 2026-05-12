@@ -7,7 +7,7 @@ This is the shortest path for a new user who wants to inspect or run the release
 This works immediately after cloning. It does not install model packages, download data, or call external APIs.
 
 ```bash
-git clone https://github.com/leejamesss/AuthorAwareDetection.git
+git clone https://github.com/PKU-ONELab/AuthorAwareDetection.git
 cd AuthorAwareDetection
 make quickstart
 ```
